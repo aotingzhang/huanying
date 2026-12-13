@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>焕境·社区智理师 — 老旧小区环境治理多智能体</title>
+<style>
+  :root{
+    --ink:#0f1f1c; --ink-2:#41524e; --ink-3:#7c8a86;
+    --paper:#f7f9f8; --card:#ffffff; --line:#e2e8e6;
+    --brand:#0e7a6b; --brand-2:#12a594; --brand-soft:#e6f4f1;
+    --amber:#e2661d; --amber-soft:#fdf0e6;
+    --radius:16px;
+    --shadow:0 1px 2px rgba(15,31,28,.05), 0 12px 32px -12px rgba(15,31,28,.18);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased; line-height:1.75; font-size:16px;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  section{padding:72px 0}
+  h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  p{margin:0}
+  .eyebrow{font-size:13px;letter-spacing:.18em;color:var(--brand);font-weight:700;text-transform:uppercase}
+  .lead{color:var(--ink-2);font-size:18px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(1100px 520px at 78% -18%, #cdeee7 0%, rgba(205,238,231,0) 62%),
+      radial-gradient(900px 420px at 8% 0%, #e7f6f2 0%, rgba(231,246,242,0) 60%),
+      linear-gradient(180deg,#ffffff 0%, var(--paper) 100%);
+    padding:84px 0 64px;
+  }
+  .hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.15;letter-spacing:-.025em}
+  .hero h1 em{font-style:normal;background:linear-gradient(100deg,var(--brand) 0%, var(--brand-2) 55%, #38bdf8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{
+    margin-top:14px;font-size:clamp(20px,2.7vw,31px);font-weight:800;line-height:1.45;letter-spacing:-.015em;
+    background:linear-gradient(100deg,var(--brand) 0%, var(--brand-2) 55%, #38bdf8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .sub{margin-top:20px;font-size:clamp(16px,1.9vw,20px);color:var(--ink-2);max-width:720px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .tag{font-size:13px;font-weight:600;color:var(--brand);background:var(--brand-soft);border:1px solid #c9e8e1;padding:6px 12px;border-radius:999px}
+  .tag.alt{color:var(--amber);background:var(--amber-soft);border-color:#f7d7bf}
+
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+  .stat b{display:block;font-size:32px;letter-spacing:-.02em;line-height:1.2}
+  .stat span{font-size:14px;color:var(--ink-3)}
+
+  /* ---------- generic blocks ---------- */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:34px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .card h3{font-size:18px;margin-bottom:10px}
+  .card p{color:var(--ink-2);font-size:15px}
+  .num{display:inline-flex;width:30px;height:30px;border-radius:9px;background:var(--brand);color:#fff;font-size:14px;font-weight:800;align-items:center;justify-content:center;margin-bottom:14px}
+  .num.amber{background:var(--amber)}
+
+  /* ---------- flow ---------- */
+  .flow{margin-top:40px;display:grid;gap:14px}
+  .flowrow{display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:stretch}
+  .flowlabel{
+    display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:14px 16px;font-weight:700;font-size:15px;box-shadow:var(--shadow)
+  }
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--brand);flex:none}
+  .flowitems{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+  .item b{display:block;font-size:14.5px}
+  .item span{font-size:12.5px;color:var(--ink-3)}
+  .item.core{border-color:#bfe6de;background:linear-gradient(180deg,#f2fbf9,#fff)}
+  .arrow{text-align:center;color:var(--ink-3);font-size:13px;letter-spacing:.1em}
+
+  /* ---------- demo ---------- */
+  .demo{display:grid;grid-template-columns:340px 1fr;gap:22px;margin-top:36px}
+  .qs{display:flex;flex-direction:column;gap:10px}
+  .q{
+    text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;font-size:15px;cursor:pointer;transition:.18s;color:var(--ink);font-family:inherit;
+    display:flex;flex-direction:column;gap:4px
+  }
+  .q small{color:var(--ink-3);font-size:12.5px}
+  .q:hover{border-color:var(--brand-2);transform:translateY(-1px);box-shadow:var(--shadow)}
+  .q.active{border-color:var(--brand);background:var(--brand-soft)}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;min-height:460px;overflow:hidden}
+  .panel-top{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-3)}
+  .panel-top .pill{background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:3px 10px;font-weight:700;font-size:12px}
+  .chat{padding:20px 18px;display:flex;flex-direction:column;gap:14px;flex:1;overflow:auto;max-height:520px}
+  .msg{max-width:92%;padding:12px 15px;border-radius:14px;font-size:14.5px;white-space:pre-wrap;word-break:break-word}
+  .me{align-self:flex-end;background:var(--brand);color:#fff;border-bottom-right-radius:4px}
+  .ai{align-self:flex-start;background:#f3f7f6;border:1px solid var(--line);border-bottom-left-radius:4px;color:var(--ink)}
+  .ai .route{display:inline-block;font-size:11.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:6px;padding:2px 8px;margin-bottom:8px}
+  .caret{display:inline-block;width:7px;height:15px;background:var(--brand);vertical-align:-2px;animation:blink 1s steps(2) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hint{padding:0 18px 16px;font-size:12.5px;color:var(--ink-3)}
+
+  /* ---------- metrics ---------- */
+  .metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:34px}
+  .m{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+  .m b.big{font-size:22px;color:var(--brand);min-width:76px;letter-spacing:-.02em}
+  .m p{font-size:14.5px;color:var(--ink-2)}
+  .m p strong{color:var(--ink)}
+
+  /* ---------- footer ---------- */
+  footer{padding:52px 0 64px;border-top:1px solid var(--line);background:#fff}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;color:var(--ink-3);font-size:14px}
+  .foot b{color:var(--ink);font-weight:700}
+
+  @media (max-width:900px){
+    .stats,.grid3{grid-template-columns:1fr}
+    .flowrow{grid-template-columns:1fr}
+    .flowitems{grid-template-columns:repeat(2,1fr)}
+    .demo{grid-template-columns:1fr}
+    .metrics{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">第十一届华为 ICT 大赛中国创新赛 · 赛题 2</div>
+    <h1 style="margin-top:16px">焕境·社区智理师</h1>
+    <div class="tagline">让“看得见”的环境问题，有人管、管得完</div>
+    <p class="sub">跑在华为云 AgentArts 上的多智能体系统：把传感器读数、12345 投诉与气象条件拧成一股，给居民一句“今晚能不能开窗”，给网格员“去查谁”，给街道“先改哪”。</p>
+    <div class="tagrow">
+      <span class="tag">1 个多 Agent 控制器</span>
+      <span class="tag">4 条业务工作流 + 1 条复合工作流</span>
+      <span class="tag">知识库条款级检索</span>
+      <span class="tag alt">MCP 周边取证</span>
+      <span class="tag alt">硬件 0 元</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>1.0–1.6<span style="font-size:16px">s</span></b><span>单次结论响应</span></div>
+      <div class="stat"><b>0.89</b><span>知识库条款级命中分</span></div>
+      <div class="stat"><b>19<span style="font-size:16px">家</span></b><span>500 米内餐饮取证（最近 136 米）</span></div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">为什么必须重做</div>
+    <h2 style="margin-top:12px;font-size:clamp(26px,3.4vw,36px)">老旧小区卡在三个死结上</h2>
+    <div class="grid3">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>看得见，管不了</h3>
+        <p>多数老旧小区没有物业，或只有弱物业。居民发现油烟、噪声，只能打 12345，转一圈回到原地。</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>有数据，没人用</h3>
+        <p>微站装了不少，数据进了平台却没人读，更没人据此动作。治理仍靠投诉驱动。</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>凭经验，没记录</h3>
+        <p>网格员上门处置，处理完不留痕。同一处油烟、同一只音响，年年复发。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">三条原则，一条不让</div>
+    <h2 style="margin-top:12px;font-size:clamp(26px,3.4vw,36px)">无证据不下结论 · 判定权在代码 · 结论必须落地</h2>
+    <div class="grid3">
+      <div class="card"><h3>无证据不下结论</h3><p>每条结论都带数据点与国标条款；证据不足时主动说“查不到”，不猜。</p></div>
+      <div class="card"><h3>判定权在代码</h3><p>模型无权改判等级。同一组数据，今天问和下周问，结论一字不差。</p></div>
+      <div class="card"><h3>结论必须落地</h3><p>落到责任方、时限、验收与回访。不说“加强管理”这种空话。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">架构</div>
+    <h2 style="margin-top:12px;font-size:clamp(26px,3.4vw,36px)">一个控制器，五条工作流，各管一段</h2>
+    <p class="lead" style="margin-top:14px;max-width:760px">控制器负责意图识别与任务拆解；复合问句（“为什么升高？要不要通知居民？”）只走复合工作流，把“诊断 → 决策”显式串起来，不让模型自由发挥。</p>
+
+    <div class="flow">
+      <div class="flowrow">
+        <div class="flowlabel"><span class="dot"></span>多 Agent 控制器</div>
+        <div class="flowitems">
+          <div class="item core"><b>环境监测工作流</b><span>指标生成与清洗</span></div>
+          <div class="item core"><b>环境预警工作流</b><span>规则判级 + 限值库</span></div>
+          <div class="item core"><b>环境诊断工作流</b><span>诊断树 + 成因推断</span></div>
+          <div class="item core"><b>环境治理决策工作流</b><span>责任·时限·验收·回访</span></div>
+        </div>
+      </div>
+      <div class="arrow">↓ 一句话两个问题 ↓</div>
+      <div class="flowrow">
+        <div class="flowlabel" style="border-color:#f7d7bf;background:var(--amber-soft)"><span class="dot" style="background:var(--amber)"></span>复合指令工作流</div>
+        <div class="flowitems" style="grid-template-columns:repeat(3,1fr)">
+          <div class="item"><b>诊断段</b><span>调用环境诊断</span></div>
+          <div class="item"><b>→</b><span>串联</span></div>
+          <div class="item"><b>处置段</b><span>调用治理决策</span></div>
+        </div>
+      </div>
+      <div class="flowrow">
+        <div class="flowlabel"><span class="dot"></span>支撑能力</div>
+        <div class="flowitems" style="grid-template-columns:repeat(3,1fr)">
+          <div class="item"><b>知识库 ×4 / 7 份条款化文档</b><span>盘古 embedding + rerank</span></div>
+          <div class="item"><b>MCP：高德地图-环境诊断</b><span>12 个工具 · 500 米取证</span></div>
+          <div class="item"><b>统一 JSON 契约</b><span>结论 / evidence / confidence / next</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff;border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="eyebrow">现场对话</div>
+    <h2 style="margin-top:12px;font-size:clamp(26px,3.4vw,36px)">点一个问句，看它怎么答</h2>
+    <p class="lead" style="margin-top:14px;max-width:760px">下面是 AgentArts 试运行里的真实回复（原样保留，未做润色）。注意每条回答上面的路由标签——它自己判断该走哪条工作流。</p>
+
+    <div class="demo">
+      <div class="qs" id="qs"></div>
+      <div class="panel">
+        <div class="panel-top">
+          <span class="pill">AgentArts 试运行</span>
+          <span>env-governance-multi</span>
+        </div>
+        <div class="chat" id="chat">
+          <div class="msg ai">挑左边任意一个问题，看我把它派给哪条工作流，以及我怎么回答。</div>
+        </div>
+        <div class="hint">内容由 AI 生成，仅供参考。回答中的数值、限值、责任方与时限均来自知识库与规则节点。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">可量化效果</div>
+    <h2 style="margin-top:12px;font-size:clamp(26px,3.4vw,36px)">快 · 准 · 稳 · 省</h2>
+    <div class="metrics">
+      <div class="m"><b class="big">快</b><p><strong>单次结论 1.0–1.6 秒</strong>；MCP 周边取证 25 秒（优化前 174 秒）。</p></div>
+      <div class="m"><b class="big">准</b><p>周边取证实测命中 <strong>19 家餐饮</strong>，最近一家 <strong>136 米</strong>。</p></div>
+      <div class="m"><b class="big">稳</b><p>知识库条款级命中 <strong>0.89 分</strong>；边界用例 <strong>7/7 通过</strong>：PM2.5 74.9 判“未超标（临界）”、75.1 判“超标”。</p></div>
+      <div class="m"><b class="big">省</b><p>无需自购传感器，<strong>硬件 0 元</strong>；平台体验版部署 0 元，同一街道多小区可复制。</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>焕境·社区智理师</b> —— 面向老旧小区微更新的智能体<br>
+      基于华为云 AgentArts 构建 · DeepSeek-V4.1-Flash · 西南-贵阳一
+    </div>
+    <div>第十一届华为 ICT 大赛中国创新赛<br>赛题 2：基于华为云 AgentArts 智能体开发平台的 Agent 设计和应用</div>
+  </div>
+</footer>
+
+<script>
+const QA = [
+  {
+    q: "3号楼现在环境怎么样？",
+    tag: "查数据 / 看现状",
+    route: "→ 环境监测工作流",
+    a: "结论：3号楼最近24小时环境数据判定为「关注」。\n依据：\n· 噪声 昼间等效 59.6dB(A)，限值60dB(A)（GB 3096-2008 2类）\n· 数据质量分92，在线率96%\n下一步：建议由社区网格员在24小时内核查噪声并补测。"
+  },
+  {
+    q: "3号楼有没有超标？",
+    tag: "判异常 / 要不要报警",
+    route: "→ 环境预警工作流",
+    a: "结论：关注。\n依据：\n· 噪声 昼间等效(6-22) 59.6dB(A)，接近限值60dB(A)（GB 3096-2008 2类）\n· 12345 近7d 共5条投诉（关键词：油烟、呛、吵）\n· 数据质量分97（在线率0.96）\n下一步：社区网格员24小时内核查主要来源并拍照留证。"
+  },
+  {
+    q: "PM2.5为什么升高？",
+    tag: "找原因",
+    route: "→ 环境诊断工作流",
+    a: "结论：3号楼最近24小时判定为「关注」，主要问题是PM2.5、噪声。\n依据：\n· PM2.5 24h均值 62.8μg/m³，限值75μg/m³（GB 3095-2012 二级），未超标\n· 噪声 昼间等效 59.6dB(A)，限值60dB(A)（GB 3096-2008 2类），接近限值\n· 数据质量分96，在线率96%\n可能成因：\n1. 周边餐饮油烟直排（依据：PM2.5 24h均值 62.8μg/m³，接近限值）\n2. 小区道路扬尘或施工（依据：PM2.5 24h均值 62.8μg/m³，接近限值）\n3. 广场舞或健身活动（依据：噪声 昼间等效 59.6dB(A)，接近限值）\n下一步：由社区网格员24小时内沿排烟口方向排查餐饮单位，并核对垃圾房清运时间，并留存照片。"
+  },
+  {
+    q: "要不要通知居民？",
+    tag: "要动作 / 要建议",
+    route: "→ 环境治理决策工作流",
+    a: "结论：3号楼最近24小时判定为「关注」，优先处置噪声。\n依据：\n· 噪声 均值59.6dB(A)，限值60dB(A)（GB 3096-2008 2类）\n处置建议：\n噪声：核查并预防，责任方：物业，时限：24小时，验收：现场记录声源并约定活动时段，复测噪声≤限值。\n回访：处置完成后3天内由社区网格员回访，结果记入月度报告。"
+  },
+  {
+    q: "3号楼昨天PM2.5为什么升高？要不要通知居民？",
+    tag: "一句话两个问题",
+    route: "→ 复合指令工作流（诊断 → 决策）",
+    a: "【诊断】\n结论：3号楼最近24小时判定为「关注」，主要问题是PM2.5、噪声。\n依据：\n· PM2.5 24h均值 60.7μg/m³，限值75μg/m³（GB 3095-2012 二级），未超标\n· 噪声 昼间等效 59.5dB(A)，限值60dB(A)（GB 3096-2008 2类），接近限值\n可能成因：周边餐饮油烟直排；小区道路扬尘或施工；广场舞或健身活动。\n下一步：由社区网格员24小时内沿排烟口方向排查餐饮单位，并核对垃圾房清运时间。\n\n【处置】\n结论：3号楼最近24小时判定为「关注」，优先处置噪声。\n处置建议：噪声：核查并预防，责任方：物业，时限：24小时，验收：现场记录声源并约定活动时段，复测噪声≤限值。\n回访：处置完成后3天内由社区网格员回访，结果记入月度报告。"
+  }
+];
+
+const qsEl = document.getElementById('qs');
+const chatEl = document.getElementById('chat');
+let running = false;
+
+QA.forEach((item, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'q';
+  btn.innerHTML = '<span>' + item.q + '</span><small>' + item.tag + '</small>';
+  btn.onclick = () => run(i, btn);
+  qsEl.appendChild(btn);
+});
+
+function scrollDown(){ chatEl.scrollTop = chatEl.scrollHeight; }
+
+function run(i, btn){
+  if (running) return;
+  running = true;
+  document.querySelectorAll('.q').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  chatEl.innerHTML = '';
+
+  const item = QA[i];
+  const me = document.createElement('div');
+  me.className = 'msg me';
+  me.textContent = item.q;
+  chatEl.appendChild(me);
+  scrollDown();
+
+  const thinking = document.createElement('div');
+  thinking.className = 'msg ai';
+  thinking.innerHTML = '<span style="color:#7c8a86">正在识别您要做什么…</span>';
+  chatEl.appendChild(thinking);
+  scrollDown();
+
+  setTimeout(() => {
+    thinking.innerHTML = '<span class="route">' + item.route + '</span><br><span id="txt"></span><span class="caret"></span>';
+    const txt = thinking.querySelector('#txt');
+    let n = 0;
+    const step = Math.max(2, Math.round(item.a.length / 260));
+    const timer = setInterval(() => {
+      n += step;
+      txt.textContent = item.a.slice(0, n);
+      scrollDown();
+      if (n >= item.a.length){
+        clearInterval(timer);
+        thinking.querySelector('.caret')?.remove();
+        running = false;
+      }
+    }, 16);
+  }, 520);
+}
+</script>
+</body>
+</html>
